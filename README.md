@@ -181,4 +181,4 @@ This project is distributed under the MIT License. Anyone redistributing or crea
 Built for the Final-Year Computer Science & Engineering Major Project (2026) with valued contributions from:
 - **Twahir Mohammed** — *Backend & Cloud Lead* (Express/TypeScript API, 14-table PostgreSQL Prisma schema, Supabase integration, AI proxy controller)
 - **Sneha Sahadevan** — *Frontend & Desktop UI Lead* (Electron desktop shell, React 18 workstation, interactive OPG canvas, Doctor Review Drawer, diagnostic reports)
-- **Soha** — *AI Microservice Lead* (FastAPI REST engine, Pydantic contracts, service lifecycle management, API tests)
+- **Soha Parveen** — *AI Microservice Lead* (FastAPI REST engine, Pydantic contracts, service lifecycle management, API tests)

@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Node.js%20%2F%20Express-v5.0-68a063?logo=nodedotjs)](http://localhost:5000)
 [![Desktop Workstation](https://img.shields.io/badge/Electron%20%2B%20React-v18.3-61dafb?logo=react)](http://localhost:3000)
 [![PyTorch YOLO](https://img.shields.io/badge/YOLO11m-Native%20Tiled%20%2B%20WBF-ee4c2c?logo=pytorch)](https://github.com/ultralytics)
-[![License](https://img.shields.io/badge/License-Proprietary%20Academic-blue)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
 ## 📌 Executive Summary
@@ -154,5 +154,7 @@ cd desktop && npm run build
 
 ---
 
-## 📜 Academic Declaration
+## 📜 Academic Declaration & License
 This project was conceived, designed, trained, and implemented by the team for the **Final-Year Bachelor of Engineering (CSE) Degree**. All model weights, code, and clinical schemas are frozen and locked for presentation defense.
+
+Released under the [MIT License](LICENSE) — Copyright (c) 2026 **Noaman Nazeer Ahamed**, with full acknowledgment of teammates **Twahir Mohammed**, **Sneha Sahadevan**, and **Soha**.

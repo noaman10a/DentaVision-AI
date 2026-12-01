@@ -1,0 +1,50 @@
+MIT License
+
+Copyright (c) 2026 Noaman Nazeer Ahamed
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+AUTHORSHIP & TEAM ACKNOWLEDGMENTS
+================================================================================
+
+Project: DentaVision AI — AI-Assisted Dental Clinic Management & Radiograph
+         Pathology Detection System (Final-Year B.E. CSE Major Project, 2026)
+
+Primary Author & Copyright Holder:
+- Noaman Nazeer Ahamed (Technical Lead & AI Model Lead)
+  AI architecture, dataset restoration & cryptographic integrity audit,
+  Dual-Scale Multi-Tile Vision Pyramid, Weighted Box Fusion (WBF),
+  benchmark optimization, and end-to-end technical integration.
+
+Team Acknowledgments & Contributors:
+With sincere acknowledgment and gratitude to the core engineering teammates
+whose work built and integrated the clinical platform alongside the AI engine:
+
+- Twahir Mohammed — Backend & Cloud Lead
+  Node.js / Express / TypeScript backend API, 14-table PostgreSQL Prisma ORM
+  schema, Supabase cloud storage integration, and AI proxy controller.
+
+- Sneha Sahadevan — Frontend & Desktop UI Lead
+  Electron desktop application shell, React 18 clinical workstation UI,
+  interactive OPG radiograph canvas, Doctor Review Drawer, and report views.
+
+- Soha — AI Microservice Lead
+  FastAPI local REST inference service, Pydantic API schemas, service
+  lifecycle management, and API verification tests.

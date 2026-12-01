@@ -212,13 +212,58 @@ class XRayPredictor:
                                 if x2_orig > x1_orig and y2_orig > y1_orig:
                                     all_tile_dets.append((cls_id, conf, x1_orig, y1_orig, x2_orig, y2_orig))
 
-                    # Weighted Box Fusion (WBF IoU=0.40)
+                    # Scale 2 (EXP-005 Champion): 960px Contextual Vision Pyramid (captures bridges & whole arches)
+                    tile_size_s2 = 960
+                    stride_s2 = 672
+                    tiles_s2 = []
+                    for y in range(0, h, stride_s2):
+                        for x in range(0, w, stride_s2):
+                            x1 = x
+                            y1 = y
+                            x2 = min(x + tile_size_s2, w)
+                            y2 = min(y + tile_size_s2, h)
+                            if x2 - x1 < tile_size_s2 and x1 > 0:
+                                x1 = max(0, x2 - tile_size_s2)
+                            if y2 - y1 < tile_size_s2 and y1 > 0:
+                                y1 = max(0, y2 - tile_size_s2)
+                            tiles_s2.append((x1, y1, x2, y2))
+                    tiles_s2 = sorted(list(set(tiles_s2)))
+
+                    import cv2
+                    scale_factor = 960 / 640
+                    for tx1, ty1, tx2, ty2 in tiles_s2:
+                        crop_s2 = image[ty1:ty2, tx1:tx2]
+                        if crop_s2.shape[0] > 0 and crop_s2.shape[1] > 0:
+                            resized_s2 = cv2.resize(crop_s2, (640, 640))
+                            results_s2 = self.yolo_model.predict(
+                                resized_s2,
+                                conf=0.01,
+                                iou=0.45,
+                                imgsz=640,
+                                device=self.device,
+                                verbose=False
+                            )
+                            if results_s2 and len(results_s2) > 0 and results_s2[0].boxes is not None:
+                                for b in results_s2[0].boxes:
+                                    cls_id = int(b.cls[0].item())
+                                    conf = float(b.conf[0].item())
+                                    x1_b, y1_b, x2_b, y2_b = b.xyxy[0].cpu().numpy()
+                                    x1_orig = max(0.0, min(float(x1_b * scale_factor) + tx1, float(w)))
+                                    y1_orig = max(0.0, min(float(y1_b * scale_factor) + ty1, float(h)))
+                                    x2_orig = max(0.0, min(float(x2_b * scale_factor) + tx1, float(w)))
+                                    y2_orig = max(0.0, min(float(y2_b * scale_factor) + ty1, float(h)))
+                                    if x2_orig > x1_orig and y2_orig > y1_orig:
+                                        all_tile_dets.append((cls_id, conf, x1_orig, y1_orig, x2_orig, y2_orig))
+
+                    # Weighted Box Fusion (Class-Specific Morphological WBF: Structural=0.25, Pathology=0.40)
                     from collections import defaultdict
+                    STRUCTURAL_CLASSES = {0, 6, 10, 12, 13}
                     class_dets = defaultdict(list)
                     for d in all_tile_dets:
                         class_dets[d[0]].append(d)
                     merged_dets = []
                     for cls_id, dets in class_dets.items():
+                        iou_thresh = 0.25 if cls_id in STRUCTURAL_CLASSES else 0.40
                         dets = sorted(dets, key=lambda x: x[1], reverse=True)
                         clusters = []
                         while dets:
@@ -226,7 +271,7 @@ class XRayPredictor:
                             cluster = [seed]
                             rem = []
                             for d in dets:
-                                if XRayPredictor.compute_iou(seed[2:6], d[2:6]) >= 0.40:
+                                if XRayPredictor.compute_iou(seed[2:6], d[2:6]) >= iou_thresh:
                                     cluster.append(d)
                                 else:
                                     rem.append(d)

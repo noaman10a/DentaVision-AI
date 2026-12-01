@@ -76,8 +76,19 @@ Thumbs.db
 .vscode/
 *.swp
 
-# Training Runs & Agent artifacts
+# Training Runs, Experiment Caches & Agent artifacts
 runs/
 .agents/
 ai_service/model/checkpoints/*/
+research/**/derived_datasets/
+research/**/dataset/
+research/**/runs/
+research/**/cache/
+
+# Presentation & Viva Slides (kept local, excluded from GitHub)
+docs/presentation/
+scripts/generate_presentation.py
+*.pptx
+docs/Dental_Radiography_Analysis_and_Diagnosis_using_YOLOv8 (2).pdf
+
 

@@ -91,8 +91,10 @@ def get_predictor() -> XRayPredictor:
     if _predictor is None:
         checkpoint_path = "ai_service/model/checkpoints/best_model.pt"
         weights_to_load = checkpoint_path if os.path.exists(checkpoint_path) else None
-        logger.info(f"Initializing XRayPredictor model instance (weights: {weights_to_load})...")
-        _predictor = XRayPredictor(weights_path=weights_to_load, device="cpu", confidence_threshold=0.25)
+        import torch
+        dev = "cuda:0" if torch.cuda.is_available() else "cpu"
+        logger.info(f"Initializing XRayPredictor on device: {dev} (weights: {weights_to_load})...")
+        _predictor = XRayPredictor(weights_path=weights_to_load, device=dev, confidence_threshold=0.25)
     return _predictor
 
 
@@ -158,6 +160,7 @@ async def generic_exception_handler(request: Request, exc: Exception):
 
 # --- API ENDPOINTS ---
 
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
 @app.get("/demo", response_class=HTMLResponse, include_in_schema=False)
 async def demo_ui():
     """Interactive HTML Web UI for Technical Lead Live Presentation Demo."""

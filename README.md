@@ -1,160 +1,182 @@
 # 🦷 DentaVision AI
-> **AI-Assisted Dental Clinic Management & Radiograph Pathology Detection System**  
+
+> **AI-Assisted Dental Clinic Management & Panoramic Radiograph Pathology Detection System**  
 > *Final-Year Computer Science & Engineering Major Project (2026)*
 
-[![AI Service](https://img.shields.io/badge/FastAPI-v0.110.0-009688?logo=fastapi)](http://127.0.0.1:8000)
-[![Backend](https://img.shields.io/badge/Node.js%20%2F%20Express-v5.0-68a063?logo=nodedotjs)](http://localhost:5000)
-[![Desktop Workstation](https://img.shields.io/badge/Electron%20%2B%20React-v18.3-61dafb?logo=react)](http://localhost:3000)
-[![PyTorch YOLO](https://img.shields.io/badge/YOLO11m-Native%20Tiled%20%2B%20WBF-ee4c2c?logo=pytorch)](https://github.com/ultralytics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![AI Engine](https://img.shields.io/badge/AI%20Engine-FastAPI%20%2B%20YOLO11m-009688?logo=fastapi)](ai_service/api/main.py)
+[![Backend](https://img.shields.io/badge/Backend-Express%20%2B%20TypeScript%20%2B%20Prisma-68a063?logo=nodedotjs)](backend/package.json)
+[![Desktop UI](https://img.shields.io/badge/Desktop-Electron%20%2B%20React%2018-61dafb?logo=react)](desktop/package.json)
+
+**DentaVision AI** is an end-to-end dental clinic workstation that combines **Electronic Health Records (EHR)** with a **local deep-learning radiograph analyzer** for Orthopantomograms (OPGs).  
+
+Designed around a strict **Human-in-the-Loop (HITL)** workflow, the AI detects 14 dental conditions and anatomical landmarks locally on the clinic PC, while the dentist retains full authority to **Confirm**, **Modify**, or **Reject** every detection before generating a clinical report.
 
 ---
-## 📌 Executive Summary
 
-**DentaVision AI** is a clinical workstation and diagnostic decision-support system designed for dental clinics. It unifies patient registration, electronic health records (EHR), clinical visit documentation, voice-assisted prescriptions, and local deep-learning radiographic analysis into a single, seamless platform.
+## 📋 Table of Contents
+- [Why DentaVision AI?](#-why-dentavision-ai)
+- [Core Clinical Features](#-core-clinical-features)
+- [System Architecture](#-system-architecture)
+- [AI Pipeline & Verified Benchmarks](#-ai-pipeline--verified-benchmarks)
+- [Repository Structure](#-repository-structure)
+- [Quick Start](#-quick-start)
+- [Verification & Tests](#-verification--tests)
+- [Team & License](#-team--license)
 
-Built around a strict **Human-in-the-Loop (HITL)** architecture, the system guarantees that AI never acts autonomously; instead, every AI observation must be explicitly verified (**Confirm**, **Modify**, or **Reject**) by the attending dental surgeon before being recorded into the official clinical diagnostic report.
+---
+
+## 💡 Why DentaVision AI?
+
+1. **Fragmented Clinic Tools:** Dental imaging software and patient records usually live in separate applications with no diagnostic assistance.
+2. **Micro-Pathologies Vanish in Standard AI Models:** Panoramic dental X-rays average `~2,800 × 1,400 px`. Shrinking the entire scan to `640 × 640` erases tiny interproximal cavities, while simple single-scale tiling cuts large crowns, bridges, and wisdom teeth across patch boundaries (`53.4%` truncation rate).
+3. **Privacy-First Local Inference:** Radiographs are analyzed on-premise via a local Python service rather than sent to external third-party AI APIs.
+
+---
+
+## ✨ Core Clinical Features
+
+| Module | What It Does |
+| :--- | :--- |
+| **Reception & Triage Desk** | Patient intake registration (`PT-YYYY-NNNN`), instant multi-field search, and live clinic queue tracking (*Waiting*, *In Consultation*, *X-Ray Ready*). |
+| **Doctor OPG Workspace** | Interactive HTML5 radiograph viewer with zoom, pan, brightness/contrast controls, odontogram visualization, and toggleable AI bounding boxes. |
+| **Human-in-the-Loop Review** | Clinician reviews each candidate finding — **Confirm**, **Modify** (FDI tooth `#11–#48` or label), or **Reject** — ensuring zero autonomous diagnosis. |
+| **Voice-Assisted Prescriptions** | Structured medication builder integrated with live speech-to-text dictation and clinical presets. |
+| **Diagnostic Reports & Audit Trail** | One-click printable radiology reports combining confirmed AI findings, doctor notes, and a chronological clinical activity log. |
+| **Standalone AI Demo UI** | Built-in browser demo at `http://127.0.0.1:8000/demo` to upload or test OPG radiographs directly against the FastAPI engine. |
 
 ---
 
 ## 🏛️ System Architecture
 
-DentaVision AI uses a 3-tier hybrid topology designed for clinical responsiveness and data locality:
+DentaVision AI runs as a **3-tier hybrid workstation** so clinical workflows stay responsive and X-rays stay local:
 
-```
-                          ┌─────────────────────────────────────┐
-                          │     Electron Desktop Application    │
-                          │   (React 18 + Vite + HTML5 Canvas)  │
-                          │            Port :5173 / :3000       │
-                          └──────────────┬──────────────────────┘
-                                         │
-                    ┌─────────────────────┴─────────────────────┐
-                    │ Client-Side API Gateway                   │
-                    ▼                                           ▼
-┌─────────────────────────────────────┐     ┌─────────────────────────────────────┐
-│       Local AI Microservice         │     │         Express.js Backend          │
-│   (Python 3.10+ / FastAPI / PyTorch)│     │      (TypeScript / Prisma ORM)      │
-│            Port :8000               │     │             Port :5000              │
-└──────────────────┬──────────────────┘     └──────────────────┬──────────────────┘
-                   │                                           │
-                   │ Native 640px Tiles                        │ PostgreSQL / Supabase
-                   │ Class-Wise WBF Merging                    │ Relational Store
-                   ▼                                           ▼
-      [ YOLO11m Dental Model ]                    [ Relational EHR Models ]
+```text
+                ┌──────────────────────────────────────────┐
+                │   Desktop App (Electron 29 + React 18)   │
+                │         Vite Dev / Production UI         │
+                └────────────────────┬─────────────────────┘
+                                     │
+              ┌──────────────────────┴──────────────────────┐
+              ▼                                             ▼
+┌────────────────────────────┐               ┌────────────────────────────┐
+│  Local AI Service (:8000)  │               │   Backend API (:5000)      │
+│  Python • FastAPI • Torch  │◄── AI Proxy ──│  Node.js • Express • TS    │
+│  YOLO11m + Dual-Scale WBF  │               │  Prisma ORM (14 Models)    │
+└────────────────────────────┘               └──────────────┬─────────────┘
+                                                            ▼
+                                             ┌────────────────────────────┐
+                                             │   PostgreSQL / Supabase    │
+                                             │   EHR Records & Storage    │
+                                             └────────────────────────────┘
 ```
 
-### Key Architectural Tenets
-1. **Local Radiograph Processing**: Full panoramic dental radiographs are processed locally on the workstation via the FastAPI microservice (`:8000`), keeping patient imaging data on-premise without third-party cloud data transfer.
-2. **Direct AI Service Support**: The desktop workstation can query the local AI service directly or through the authenticated backend proxy.
+---
+
+## 🔬 AI Pipeline & Verified Benchmarks
+
+The production predictor ([`ai_service/inference/predictor.py`](ai_service/inference/predictor.py)) uses a **Dual-Scale Multi-Tile Vision Pyramid** built on locked **YOLO11m** weights ([`best_model.pt`](ai_service/model/checkpoints/best_model.pt)):
+
+1. **Scale 1 (Micro Detail):** `640 × 640` native patches (`stride = 448`) preserve tiny enamel caries and periapical lesions without downsampling.
+2. **Scale 2 (Macro Context):** `960 × 960` contextual patches (`stride = 672`, resized to `640 × 640`) keep full crowns, multi-unit bridges, and impacted molars intact across tile boundaries.
+3. **Class-Specific Weighted Box Fusion (WBF):** Merges multi-scale boxes using `IoU = 0.25` for large structural anatomy/devices and `IoU = 0.40` for focal pathologies, followed by quadrant-based **FDI tooth numbering** (`#11–#48`).
+
+### Benchmark Results (100 Untouched Test OPGs · 1,369 Ground Truths · 0% Leakage)
+
+| Pipeline Variant | mAP@50 | Recall | Precision | Key Highlights |
+| :--- | :---: | :---: | :---: | :--- |
+| **Baseline** (`EXP-000`, 640px Tiled) | `51.38%` | `60.22%` | `55.99%` | Locked production weights baseline |
+| **Class-Specific WBF** (`EXP-004`) | `52.24%` | `60.30%` | `57.80%` | Dental Implant `+5.72%`, Impacted Tooth `+4.17%` |
+| **Minority Fine-Tuning** (`EXP-006`, *Eliminated*) | `45.44%` | `57.83%` | `38.96%` | Caused false-positive explosion on isolated tiles (`-9.18%` vs EXP-005) |
+| **Dual-Scale Pyramid** (`EXP-005`, **Deployed**) | **`54.62%`** | **`63.58%`** | **`56.66%`** | Prosthetic crowns `38.42% → 60.14%`, Impacted teeth `76.29% → 92.60%` |
+| **Bilateral Symmetry TTA** (`EXP-007`, Research) | **`54.63%`** | `63.38%` | `56.42%` | All-time high Caries (`56.68%`) & Prosthetics (`61.35%`) |
+
+> Deep-dive reports: See [`docs/BENCHMARK_IMPROVEMENT_REPORT.md`](docs/BENCHMARK_IMPROVEMENT_REPORT.md), [`FINAL_MODEL_SELECTION.md`](FINAL_MODEL_SELECTION.md), and reproducible scripts in [`research/benchmark_improvement/`](research/benchmark_improvement/).
 
 ---
 
-## 🔬 AI Modeling & Pipeline Optimization
+## 📁 Repository Structure
 
-### The Downscaling Bottleneck Discovery
-Initial baselines trained on globally downscaled $640 \times 640$ radiographs achieved poor sensitivity on subtle dental pathologies (e.g. Caries: 21.6%, Bone Loss: 1.35%). A mathematical audit of 1,972 ground-truth annotations revealed why:
-* Panoramic dental radiographs average **$2,652 \times 1,536$ pixels**.
-* Resizing globally to $640 \times 640$ shrinks image area by **$16.8\times$**.
-* **$88.4\%$ of all carious lesions were $<32$ pixels wide** on the resized image (median width: 20.8 px), vanishing completely in the deep feature pyramid.
-
-### The Solution: Native Tiling + Class-Wise Weighted Box Fusion (WBF)
-To resolve the bottleneck without exceeding GPU memory limits:
-1. **Native Pixel Tiling**: Panoramic images are partitioned into native $640 \times 640$ pixel crops using a **448-pixel stride** (30% spatial overlap).
-2. **Class-Wise Weighted Box Fusion (WBF)**: Tile detections are projected back into global coordinate space and fused using confidence-weighted coordinate averaging (IoU threshold = 0.40).
-3. **Spatial Quadrant Midline FDI Tooth Numbering**: Centroid spatial clustering sorts findings across upper and lower jaw arches, automatically assigning international **FDI 2-digit tooth codes** (`Tooth #11` to `Tooth #48`).
-
-### Verified Benchmark Results
-
-> **Evaluation Notes:**
-> * The baseline YOLOv8 Nano model was evaluated on the 153-image validation split at standard default confidence thresholds.
-> * The champion YOLO11m pipeline was evaluated on both the validation split (153 OPGs) and a held-out test split of 100 radiographs.
-> * Recall gains on challenging pathologies (e.g. Caries and Bone Resorption) incorporate calibrated confidence thresholds (e.g. 0.15 for caries, 0.08 for bone resorption) designed for high clinical sensitivity.
-> * The 746 ms inference latency was measured on an NVIDIA RTX 3050 GPU (tiled inference pipeline). On CPU hardware, full radiograph inference typically requires 1.5–3.5 seconds.
-
-| Metric | Baseline YOLOv8 Nano (Val 153) | Champion YOLO11m Tiled + WBF (Val 153) | Champion YOLO11m Tiled + WBF (Test 100) |
-| :--- | :---: | :---: | :---: |
-| **Full Radiograph mAP@50** | 44.1% | 41.3% | **51.4%** |
-| **Macro-Recall (Sensitivity)** | 44.9% | 49.2% | **60.2%** |
-| **Macro-Precision** | 61.0% | 48.8% | **56.0%** |
-| **Macro-F1 Score** | 51.7% | 49.0% | **58.0%** |
-| **Caries Detection Sensitivity** | 21.6% | — | **56.7%** (2.6× Gain) |
-| **Bone Resorption Sensitivity** | 1.35% | — | **42.4%** (31× Gain) |
-| **Inference Latency** | 30.7 ms | 746 ms (RTX 3050) | **746 ms (RTX 3050)** |
+```text
+DentaVision-AI/
+├── ai_service/          # FastAPI REST service, Dual-Scale YOLO11m predictor, preprocessing & PyTest suite
+├── backend/             # Express + TypeScript API, Prisma ORM schema/seeds, Supabase storage & Vitest suite
+├── database/            # SQL and database setup assets
+├── desktop/             # Electron 29 + React 18 clinical workstation UI & Vite build config
+├── docs/                # Benchmark optimization report, engineering specs & architecture docs
+├── research/            # Controlled benchmark experiments (EXP-001 to EXP-007) & audit logs
+├── scripts/             # Workstation startup scripts (.ps1 / .bat)
+├── shared/              # Shared cross-service contracts and utilities
+├── start_all_services.bat
+├── VERSION_1_INSTALLATION_AND_TESTING_GUIDE.md
+└── LICENSE
+```
 
 ---
 
-## 💻 Subsystem Features
-
-### 1. Receptionist Desk Module
-* **Patient Registration**: Full demographic intake with automated clinical ID generation (`PT-YYYY-NNNN`).
-* **Instant Search & Queue**: Multi-attribute query by Patient ID, Name, or Contact Number.
-* **Appointment Tracking**: Real-time status badges (*Waiting*, *In Consultation*, *X-Ray Ready*).
-
-### 2. Senior Dental Surgeon Workspace
-* **Interactive Radiograph/OPG Canvas**: HTML5 canvas supporting high-resolution dental panoramic radiographs (PNG and JPEG) with zoom, pan, brightness, contrast adjustment, and toggleable AI bounding box overlays.
-* **Doctor Review Drawer**: Clinician must explicitly **Confirm**, **Modify** (FDI tooth number or condition), or **Reject** each finding.
-* **Clinical Consultation Entry**: Structured capture of Chief Complaint, Clinical Examination, Diagnosis, and Treatment Plan.
-* **Voice-to-Text Prescriptions**: Structured medication builder (Medicine, Strength, Dose, Frequency, Duration) with integrated voice dictation.
-* **Diagnostic Report Generator**: One-click generation of patient-facing diagnostic reports combining radiograph findings, surgeon impressions, and treatment directives.
-
-### 3. Clinic Administration & System Health
-* **Live Microservice Health Monitor**: Continuous ping latency monitor for Desktop, FastAPI, Express API, and Database.
-* **Audit Trail**: Security and activity logging of clinical edits and AI predictions.
-
----
-
-## 🚀 Quick Start Guide
+## 🚀 Quick Start
 
 ### Prerequisites
 * **Windows 10/11** (64-bit)
-* **Node.js** v18+ and **npm** v9+
-* **Python** 3.10+ (with `.venv` configured)
+* **Python 3.10+** (`.venv` or `.venv_gpu` with PyTorch & Ultralytics installed)
+* **Node.js 18+** and **npm 9+**
 
-### 1-Click Launch (All Services)
-Double-click `start_all_services.bat` in the project root, or execute:
+### Option A: Test the AI Radiograph Demo Only (Fastest)
+Set up a Python virtual environment, launch the local FastAPI AI server, and open the built-in browser demo:
 
-```cmd
-start_all_services.bat
+```powershell
+# From the DentaVision-AI root directory
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r ai_service\requirements.txt
+.\.venv\Scripts\python.exe ai_service\run_server.py
+```
+*(Or use `.\.venv_gpu\Scripts\python.exe ai_service\run_server.py` if you already provisioned a CUDA GPU environment.)*  
+Then open **`http://127.0.0.1:8000/demo`** (or interactive Swagger docs at `http://127.0.0.1:8000/docs`).
+
+### Option B: Launch the Full 3-Tier Workstation
+Double-click [`start_all_services.bat`](start_all_services.bat) or run the three tiers manually in separate terminals:
+
+```powershell
+# 1. Local AI Service (Port 8000)
+.\scripts\start_ai_service.ps1
+
+# 2. Backend API Server (Port 5000)
+cd backend; npm install; npm run dev
+
+# 3. Desktop Application (Electron + React)
+cd desktop; npm install; npm run electron:dev
 ```
 
-This single command launches:
-1. **AI Microservice**: `http://127.0.0.1:8000` (FastAPI / YOLO11m)
-2. **Backend API**: `http://localhost:5000` (Express / Prisma fallback)
-3. **Desktop Workstation**: `http://localhost:3000` (Vite dev server)
+> For database setup, Prisma migrations, demo logins, and full troubleshooting, see [`VERSION_1_INSTALLATION_AND_TESTING_GUIDE.md`](VERSION_1_INSTALLATION_AND_TESTING_GUIDE.md).
 
 ---
 
-## 🧪 Automated Test Verification
+## 🧪 Verification & Tests
 
-Both test suites run independently and are verified clean:
+```powershell
+# 1. AI Service unit tests (preprocessing, predictor, dataset tools, trainer)
+.\.venv\Scripts\python.exe -m pytest ai_service/tests -v
 
-```bash
-# 1. Run AI Service Tests (23 automated tests)
-.venv\Scripts\python.exe -m pytest ai_service/tests
+# 2. Backend schema validation tests (Vitest)
+cd backend; npm run test:unit
 
-# 2. Run Backend API Tests (17 automated tests)
-cd backend && npm test
-
-# 3. Build Desktop Application
-cd desktop && npm run build
+# 3. Desktop React + Vite production bundle check
+cd desktop; npm run build
 ```
 
 ---
 
-## 👥 Engineering Team Roster
+## 👥 Team & License
 
-* **Noaman Nazeer Ahamed** — *Technical Lead & AI Model Lead*  
-  Architecture design, computer vision pipeline, native tiling algorithm, model training, ablation audits, WBF post-merging, and defense lead.
-* **Soha** — *AI Microservice Lead*  
-  FastAPI service layer, REST contracts, Pydantic validation, CORS middleware, Uvicorn launcher, and latency benchmarking.
+### Project Authors & Acknowledgments
+* **Noaman Nazeer Ahamed** — *Primary Author, Technical Lead & AI Model Lead*  
+  System architecture, cryptographic dataset audit, Dual-Scale Vision Pyramid, WBF optimization, and full-stack integration.
 * **Twahir Mohammed** — *Backend & Cloud Lead*  
-  Express TypeScript backend, Prisma ORM (14 relational models), PostgreSQL/Supabase schema, multi-part upload handlers.
-* **Sneha** — *Frontend & Desktop UI Lead*  
-  Electron desktop shell, React 18 workstation UI, interactive X-ray canvas (`XRayViewer.jsx`), Doctor Review Drawer, and Diagnostic Report generator.
+  Express/TypeScript API, 14-table PostgreSQL Prisma schema, Supabase integration, and AI proxy controller.
+* **Sneha Sahadevan** — *Frontend & Desktop UI Lead*  
+  Electron desktop shell, React 18 workstation, interactive OPG canvas, Doctor Review Drawer, and diagnostic reports.
+* **Soha** — *AI Microservice Lead*  
+  FastAPI REST engine, Pydantic contracts, service lifecycle management, and API tests.
 
----
-
-## 📜 Academic Declaration & License
-This project was conceived, designed, trained, and implemented by the team for the **Final-Year Bachelor of Engineering (CSE) Degree**. All model weights, code, and clinical schemas are frozen and locked for presentation defense.
-
-Released under the [MIT License](LICENSE) — Copyright (c) 2026 **Noaman Nazeer Ahamed**, with full acknowledgment of teammates **Twahir Mohammed**, **Sneha Sahadevan**, and **Soha**.
+### License
+Released under the **[MIT License](LICENSE)** — Copyright © 2026 **Noaman Nazeer Ahamed**, with formal acknowledgment of all team contributors above.

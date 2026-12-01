@@ -1,4 +1,10 @@
 /**
+ * Project: DentaVision AI
+ * Original Author: Noaman Nazeer Ahamed
+ * GitHub: https://github.com/noaman10a
+ * Copyright (c) 2026 Noaman Nazeer Ahamed
+ * License: MIT
+ *
  * DentaVision AI — Backend Server Entry Point
  * Owner: Twahir (Backend Lead)
  *
@@ -13,6 +19,8 @@
  */
 
 import "dotenv/config";
+import fs from "fs";
+import path from "path";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -71,6 +79,19 @@ app.get("/api/v1/health", (_req, res) => {
 });
 
 // ---------------------------------------------------------------------------
+// Software License — GET /license & GET /api/v1/license (public)
+// ---------------------------------------------------------------------------
+
+app.get(["/license", "/api/v1/license"], (_req, res) => {
+  const licensePath = path.resolve(__dirname, "../../LICENSE");
+  if (fs.existsSync(licensePath)) {
+    res.type("text/plain; charset=utf-8").send(fs.readFileSync(licensePath, "utf-8"));
+    return;
+  }
+  res.status(404).type("text/plain").send("LICENSE file not found.");
+});
+
+// ---------------------------------------------------------------------------
 // API v1 Routes
 // ---------------------------------------------------------------------------
 
@@ -96,6 +117,7 @@ app.use(errorHandler);
 
 app.listen(env.PORT, () => {
   console.log(`\n✅ DentaVision AI Backend`);
+  console.log(`   Base architecture by Noaman Nazeer Ahamed (@noaman10a)`);
   console.log(`   Listening  : http://localhost:${env.PORT}`);
   console.log(`   Environment: ${env.NODE_ENV}`);
   console.log(`   Health     : http://localhost:${env.PORT}/api/v1/health`);

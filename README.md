@@ -22,7 +22,7 @@ Designed around a strict **Human-in-the-Loop (HITL)** workflow, the AI detects 1
 - [Repository Structure](#-repository-structure)
 - [Quick Start](#-quick-start)
 - [Verification & Tests](#-verification--tests)
-- [Team & License](#-team--license)
+- [Credits & Original Author](#credits--original-author)
 
 ---
 
@@ -166,17 +166,19 @@ cd desktop; npm run build
 
 ---
 
-## 👥 Team & License
+### Credits & Original Author
 
-### Project Authors & Acknowledgments
-* **Noaman Nazeer Ahamed** — *Primary Author, Technical Lead & AI Model Lead*  
-  System architecture, cryptographic dataset audit, Dual-Scale Vision Pyramid, WBF optimization, and full-stack integration.
-* **Twahir Mohammed** — *Backend & Cloud Lead*  
-  Express/TypeScript API, 14-table PostgreSQL Prisma schema, Supabase integration, and AI proxy controller.
-* **Sneha Sahadevan** — *Frontend & Desktop UI Lead*  
-  Electron desktop shell, React 18 workstation, interactive OPG canvas, Doctor Review Drawer, and diagnostic reports.
-* **Soha** — *AI Microservice Lead*  
-  FastAPI REST engine, Pydantic contracts, service lifecycle management, and API tests.
+This project was originally architected and developed by **Noaman Nazeer Ahamed (@noaman10a)**.
 
-### License
-Released under the **[MIT License](LICENSE)** — Copyright © 2026 **Noaman Nazeer Ahamed**, with formal acknowledgment of all team contributors above.
+- **Original Author:** Noaman Nazeer Ahamed
+- **GitHub:** https://github.com/noaman10a
+- **Copyright:** © 2026 Noaman Nazeer Ahamed
+- **License:** [MIT License](LICENSE)
+
+This project is distributed under the MIT License. Anyone redistributing or creating derivative works must retain the original copyright notice and license terms in accordance with the MIT License.
+
+#### Team Acknowledgments
+Built for the Final-Year Computer Science & Engineering Major Project (2026) with valued contributions from:
+- **Twahir Mohammed** — *Backend & Cloud Lead* (Express/TypeScript API, 14-table PostgreSQL Prisma schema, Supabase integration, AI proxy controller)
+- **Sneha Sahadevan** — *Frontend & Desktop UI Lead* (Electron desktop shell, React 18 workstation, interactive OPG canvas, Doctor Review Drawer, diagnostic reports)
+- **Soha** — *AI Microservice Lead* (FastAPI REST engine, Pydantic contracts, service lifecycle management, API tests)

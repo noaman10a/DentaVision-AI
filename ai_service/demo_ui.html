@@ -545,7 +545,12 @@
         </section>
     </main>
 
+    <footer style="padding: 0.65rem 2rem; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; align-items: center;">
+        <a href="/license" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: var(--text-secondary); text-decoration: none;" onmouseover="this.style.color='var(--accent-cyan)';this.style.textDecoration='underline';" onmouseout="this.style.color='var(--text-secondary)';this.style.textDecoration='none';">MIT License</a>
+    </footer>
+
     <script>
+        console.info("Original architecture and codebase by Noaman Nazeer Ahamed (@noaman10a) | MIT License");
         const API_URL = 'http://127.0.0.1:8000/api/v1/analyze';
         const canvas = document.getElementById('xrayCanvas');
         const ctx = canvas.getContext('2d');

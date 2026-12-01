@@ -1,3 +1,11 @@
+/*
+ * Project: DentaVision AI
+ * Original Author: Noaman Nazeer Ahamed
+ * GitHub: https://github.com/noaman10a
+ * Copyright (c) 2026 Noaman Nazeer Ahamed
+ * License: MIT
+ */
+
 import React from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
@@ -10,6 +18,7 @@ import { ProtectedLayout } from './components/layout/ProtectedLayout';
 
 import { LoginPage } from './pages/LoginPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { LicensePage } from './pages/LicensePage';
 
 // Reception Pages
 import { ReceptionDashboard } from './pages/reception/ReceptionDashboard';
@@ -60,6 +69,7 @@ export const App = () => {
                 {/* Public Routes */}
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                <Route path="/license" element={<LicensePage />} />
 
                 {/* Protected Workstation Shell */}
                 <Route element={<ProtectedLayout />}>

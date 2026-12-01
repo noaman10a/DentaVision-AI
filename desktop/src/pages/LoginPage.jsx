@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { 
   Lock, 
@@ -632,6 +632,38 @@ export const LoginPage = () => {
           </form>
         </div>
       </div>
+
+      <footer
+        style={{
+          position: 'absolute',
+          bottom: '14px',
+          left: 0,
+          right: 0,
+          display: 'flex',
+          justifyContent: 'center',
+          zIndex: 10,
+        }}
+      >
+        <Link
+          to="/license"
+          style={{
+            fontSize: '11.5px',
+            color: '#64748b',
+            textDecoration: 'none',
+            transition: 'color 0.2s ease',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.color = '#94a3b8';
+            e.currentTarget.style.textDecoration = 'underline';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.color = '#64748b';
+            e.currentTarget.style.textDecoration = 'none';
+          }}
+        >
+          MIT License
+        </Link>
+      </footer>
     </div>
   );
 };

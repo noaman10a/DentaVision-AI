@@ -1,4 +1,10 @@
 """
+Project: DentaVision AI
+Original Author: Noaman Nazeer Ahamed
+GitHub: https://github.com/noaman10a
+Copyright (c) 2026 Noaman Nazeer Ahamed
+License: MIT
+
 DentaVision AI - Local REST API Server Launcher
 Owner: Soha (AI Service Lead)
 

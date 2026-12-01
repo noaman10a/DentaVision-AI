@@ -1,3 +1,17 @@
+[project]
+name = "dentavision-ai"
+version = "1.0.0"
+description = "AI-assisted dental clinic management & panoramic radiograph pathology detection system"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+  { name = "Noaman Nazeer Ahamed (noaman10a)" }
+]
+
+[project.urls]
+Homepage = "https://github.com/noaman10a/DentaVision-AI"
+Repository = "https://github.com/noaman10a/DentaVision-AI"
+
 [tool.pyrefly]
 python_version = "3.14"
 python_platform = "windows"

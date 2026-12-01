@@ -1,8 +1,20 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "DentaVision AI Express/TypeScript clinical backend & AI proxy service",
   "main": "index.js",
+  "author": "Noaman Nazeer Ahamed (noaman10a) <https://github.com/noaman10a>",
+  "license": "MIT",
+  "homepage": "https://github.com/noaman10a/DentaVision-AI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noaman10a/DentaVision-AI.git"
+  },
+  "contributors": [
+    "Twahir Mohammed (Backend & Cloud Lead)",
+    "Sneha Sahadevan (Frontend & Desktop UI Lead)",
+    "Soha (AI Microservice Lead)"
+  ],
   "scripts": {
     "test": "vitest run",
     "test:unit": "vitest run tests/validation.test.ts",
@@ -19,8 +31,6 @@
     "seed": "tsx prisma/seed.ts"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "commonjs",
   "dependencies": {
     "@electric-sql/pglite": "^0.4.3",

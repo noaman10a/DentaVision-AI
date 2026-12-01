@@ -4,6 +4,18 @@
   "description": "DentaVision AI - Clinical Desktop Workspace & AI Diagnostics",
   "main": "src/main/main.js",
   "type": "module",
+  "author": "Noaman Nazeer Ahamed (noaman10a) <https://github.com/noaman10a>",
+  "license": "MIT",
+  "homepage": "https://github.com/noaman10a/DentaVision-AI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noaman10a/DentaVision-AI.git"
+  },
+  "contributors": [
+    "Twahir Mohammed (Backend & Cloud Lead)",
+    "Sneha Sahadevan (Frontend & Desktop UI Lead)",
+    "Soha (AI Microservice Lead)"
+  ],
   "scripts": {
     "dev": "vite",
     "electron:dev": "concurrently \"npm run dev\" \"npm run electron\"",

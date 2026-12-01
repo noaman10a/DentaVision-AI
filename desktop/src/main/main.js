@@ -1,3 +1,11 @@
+/*
+ * Project: DentaVision AI
+ * Original Author: Noaman Nazeer Ahamed
+ * GitHub: https://github.com/noaman10a
+ * Copyright (c) 2026 Noaman Nazeer Ahamed
+ * License: MIT
+ */
+
 import { app, BrowserWindow, ipcMain } from 'electron';
 import path from 'path';
 import { fileURLToPath } from 'url';

@@ -1,4 +1,10 @@
 """
+Project: DentaVision AI
+Original Author: Noaman Nazeer Ahamed
+GitHub: https://github.com/noaman10a
+Copyright (c) 2026 Noaman Nazeer Ahamed
+License: MIT
+
 DentaVision AI - Local REST API Engine (FastAPI)
 Owner: Soha (AI Service Lead)
 
@@ -16,7 +22,7 @@ import numpy as np
 
 from fastapi import FastAPI, File, UploadFile, Form, Query, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.responses import JSONResponse, HTMLResponse, PlainTextResponse
 
 from ai_service.inference.predictor import XRayPredictor
 from ai_service.model.architecture import MODEL_VERSION
@@ -35,6 +41,7 @@ from contextlib import asynccontextmanager
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Warm up the model instance on service startup."""
+    logger.info("Base architecture by Noaman Nazeer Ahamed (@noaman10a)")
     try:
         get_predictor()
         logger.info("DentaVision AI Service startup complete. Model loaded.")
@@ -169,6 +176,17 @@ async def demo_ui():
         with open(demo_path, "r", encoding="utf-8") as f:
             return HTMLResponse(content=f.read())
     return HTMLResponse(content="<h1>Demo UI file missing</h1>", status_code=404)
+
+
+@app.get("/license", response_class=PlainTextResponse, include_in_schema=False)
+@app.get("/api/v1/license", response_class=PlainTextResponse, include_in_schema=False)
+async def license_view():
+    """Serve the repository root LICENSE file without authentication."""
+    license_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "LICENSE"))
+    if os.path.exists(license_path):
+        with open(license_path, "r", encoding="utf-8") as f:
+            return PlainTextResponse(content=f.read())
+    return PlainTextResponse(content="LICENSE file not found.", status_code=404)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["Health"])
